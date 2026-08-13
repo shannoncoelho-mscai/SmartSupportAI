@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SmartSupport AI</title>
+
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Main stylesheet -->
+    <link
+        rel="stylesheet"
+        href="/frontend/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <div class="header-brand">
+
+                <span
+                    class="header-icon"
+                    aria-hidden="true"
+                >
+                    &#10022;
+                </span>
+
+                SmartSupport AI
+
+            </div>
+
+
+            <span class="header-tag">
+                AI Support Assistant
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="main-container">
+
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                AI-POWERED SUPPORT
+            </div>
+
+
+            <h1>
+                How can we help you?
+            </h1>
+
+
+            <p>
+                Tell us what went wrong and
+                we'll figure out the next step.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================
+             CATEGORY SELECTION
+        ================================== -->
+
+        <section class="category-section">
+
+            <h2 class="section-title">
+                What do you need help with?
+            </h2>
+
+
+            <div class="category-grid">
+
+
+                <!-- DELIVERY -->
+
+                <button
+                    type="button"
+                    class="category-card"
+                    data-type="delivery"
+                    onclick="setExample('delivery')"
+                >
+
+                    <div class="category-icon delivery-icon">
+                        &#128230;
+                    </div>
+
+
+                    <div class="category-text">
+
+                        <strong>
+                            Delivery
+                        </strong>
+
+                        <span>
+                            Late or missing order
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="category-arrow"
+                        aria-hidden="true"
+                    >
+                        &rarr;
+                    </span>
+
+                </button>
+
+
+
+                <!-- PRODUCT -->
+
+                <button
+                    type="button"
+                    class="category-card"
+                    data-type="product"
+                    onclick="setExample('product')"
+                >
+
+                    <div class="category-icon product-icon">
+                        &#128187;
+                    </div>
+
+
+                    <div class="category-text">
+
+                        <strong>
+                            Product
+                        </strong>
+
+                        <span>
+                            Something isn't right
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="category-arrow"
+                        aria-hidden="true"
+                    >
+                        &rarr;
+                    </span>
+
+                </button>
+
+
+
+                <!-- PAYMENT -->
+
+                <button
+                    type="button"
+                    class="category-card"
+                    data-type="payment"
+                    onclick="setExample('payment')"
+                >
+
+                    <div class="category-icon payment-icon">
+                        &#128179;
+                    </div>
+
+
+                    <div class="category-text">
+
+                        <strong>
+                            Payment
+                        </strong>
+
+                        <span>
+                            Billing or charges
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="category-arrow"
+                        aria-hidden="true"
+                    >
+                        &rarr;
+                    </span>
+
+                </button>
+
+
+
+                <!-- ACCOUNT -->
+
+                <button
+                    type="button"
+                    class="category-card"
+                    data-type="account"
+                    onclick="setExample('account')"
+                >
+
+                    <div class="category-icon account-icon">
+                        &#128274;
+                    </div>
+
+
+                    <div class="category-text">
+
+                        <strong>
+                            Account
+                        </strong>
+
+                        <span>
+                            Login or access
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="category-arrow"
+                        aria-hidden="true"
+                    >
+                        &rarr;
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             TEXT INPUT
+        ================================== -->
+
+        <section class="input-section">
+
+            <h2 class="section-title">
+                Or describe it yourself
+            </h2>
+
+
+            <div class="input-wrapper">
+
+                <textarea
+                    id="ticket"
+                    maxlength="500"
+                    placeholder="Example: My package was supposed to arrive yesterday but it hasn't arrived yet..."
+                ></textarea>
+
+
+                <div class="char-count">
+
+                    <span id="character-count">
+                        0
+                    </span>
+
+                    / 500 characters
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ANALYZE BUTTON
+        ================================== -->
+
+        <section class="analyze-section">
+
+            <button
+                type="button"
+                class="analyze-button"
+                id="analyze-button"
+                onclick="analyzeTicket()"
+            >
+
+                &#10024;
+                Analyze my issue
+
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             RESULTS
+        ================================== -->
+
+        <section class="result-section">
+
+
+            <!-- Initial state -->
+
+            <div
+                id="empty-result"
+                class="empty-result"
+            >
+
+                <div class="empty-icon">
+                    &#10022;
+                </div>
+
+
+                <h3>
+                    Your answer will appear here
+                </h3>
+
+
+                <p>
+                    Choose a category or describe
+                    your issue above.
+                </p>
+
+            </div>
+
+
+
+            <!-- Analysis result -->
+
+            <div
+                id="analysis-result"
+                class="analysis-result hidden"
+            >
+
+                <!-- Result heading -->
+
+                <div class="result-header">
+
+                    <span class="result-sparkle">
+                        &#10024;
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Here's what we found
+                        </h3>
+
+                        <p>
+                            SmartSupport AI analyzed
+                            your issue.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Category -->
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Category
+                    </span>
+
+
+                    <span
+                        class="result-value"
+                        id="category-result"
+                    >
+                        &mdash;
+                    </span>
+
+                </div>
+
+
+
+                <!-- Priority -->
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Priority
+                    </span>
+
+
+                    <span
+                        class="result-value"
+                        id="priority-result"
+                    >
+                        &mdash;
+                    </span>
+
+                </div>
+
+
+
+                <!-- Sentiment -->
+
+                <div class="result-row">
+
+                    <span class="result-label">
+                        Sentiment
+                    </span>
+
+
+                    <span
+                        class="result-value"
+                        id="sentiment-result"
+                    >
+                        &mdash;
+                    </span>
+
+                </div>
+
+
+
+                <!-- Recommended action -->
+
+                <div class="result-block">
+
+                    <span class="result-label">
+                        Recommended action
+                    </span>
+
+
+                    <p id="action-result">
+                        &mdash;
+                    </p>
+
+                </div>
+
+
+
+                <!-- Suggested response -->
+
+                <div class="result-block">
+
+                    <span class="result-label">
+                        Suggested response
+                    </span>
+
+
+                    <p
+                        class="response-quote"
+                        id="response-result"
+                    >
+                        &mdash;
+                    </p>
+
+                </div>
+
+
+
+                <!-- Analyze another -->
+
+                <button
+                    type="button"
+                    class="reset-button"
+                    id="reset-button"
+                    onclick="resetAnalysis()"
+                >
+
+                    Analyze another issue
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="/frontend/script.js"></script>
+
+
+</body>
+
+</html>
